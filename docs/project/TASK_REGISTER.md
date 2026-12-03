@@ -7,14 +7,14 @@ Statuses: BACKLOG | DISCOVERY | PLANNED | AWAITING_APPROVAL | APPROVED | IN_PROG
 | ID | Phase | Title | Status | Risk | Role | Approval |
 |---|---|---|---|---|---|---|
 | P00-BASELINE | 00 | Discovery report + HOTL registers | IN_REVIEW | Low | TPM / Architect | Founder Phase 00 gate |
-| L9-FIX-COPILOT | 05/06 | CopilotChat agentId bind | IN_REVIEW (PR #5) | Low | Frontend Lead | GREEN (bugfix) |
-| L9-PLAN-VAL | 00 | Architecture validation plan | IN_REVIEW (PR #4) | Low | Architect | Founder review |
+| L9-FIX-COPILOT | 05/06 | CopilotChat agentId bind | ACCEPTED (merged PR #5) | Low | Frontend Lead | GREEN (bugfix) |
+| L9-PLAN-VAL | 00 | Architecture validation plan | ACCEPTED (merged PR #4) | Low | Architect | Founder review |
+| L9-010 | 03 | Clerk JWKS verification + Tower Clerk | VERIFIED (merged PR #18) | Amber | Security / Backend | Phase B on main; Team Kit verify-this 2026-12-03 |
 
 ## Recommended next (awaiting founder choice)
 
 | ID | Phase | Title | Status | Priority | Risk | Role | Acceptance (summary) |
 |---|---|---|---|---|---|---|---|
-| L9-010 | 03 | Clerk JWKS verification + Tower Clerk | IN_REVIEW | P0 | Amber | Security / Backend | Bearer verified; demo header blocked outside development; Tower Clerk session |
 | L9-012 | 05/06 | CopilotKit official onboard (`bba95955d7ea`) | AWAITING_APPROVAL | P1 | Amber | Frontend / AI Systems | CLI applied without duplicating Trust logic |
 | L9-011 | 06 | Postgres checkpointer resume | BACKLOG | P1 | Amber | AI Orchestration | Kill/resume AG-UI thread |
 | L9-013 | 09/10 | Live research adapter v1 | BACKLOG | P1 | Amber | Backend / CMO | ≥1 live source type + hashes |

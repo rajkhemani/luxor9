@@ -1,0 +1,26 @@
+cd apps/control-tower && npm test
+
+> luxor9-control-tower@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /agent/repos/luxor9/apps/control-tower
+
+ ✓ tests/voice-vad.test.ts (8 tests) 4ms
+ ✓ tests/brand-kit.test.ts (5 tests) 5ms
+ ✓ tests/simple-blueprint.test.ts (5 tests) 7ms
+ ✓ tests/demo-store.test.ts (3 tests) 3ms
+ ✓ tests/agui-demo.test.ts (3 tests) 6ms
+ ✓ tests/dubai-genui.test.ts (6 tests) 9ms
+ ✓ tests/auth-headers.test.ts (3 tests) 2ms
+ ✓ tests/marketing-copy.test.ts (3 tests) 3ms
+ ✓ tests/api-errors.test.ts (3 tests) 2ms
+ ✓ tests/luxor-brand.test.ts (2 tests) 3ms
+ ✓ tests/api-client.test.ts (1 test) 1ms
+
+ Test Files  11 passed (11)
+      Tests  42 passed (42)
+   Start at  21:01:36
+   Duration  983ms (transform 443ms, setup 0ms, collect 1.14s, tests 44ms, environment 1ms, prepare 516ms)
+
+EXIT:0
