@@ -20,19 +20,23 @@ LUXOR9 is an enterprise AI operating system (Intelligence Infrastructure) from L
 
 - Google Ads: not connected
 - Meta Ads: not connected
-- LinkedIn Ads: connected — account `558479898` (primary on this login; **DRAFT**, currency **INR**); org LuxoraNova Fintech Private Limited `108193008`; also org `106354978` / account `515206638` ACTIVE but **not connected** on this login (Adspirer rejects that account id)
+- LinkedIn Ads:
+  - Connected now: account `558479898` (DRAFT Boost, currency **INR**). Org association for create is currently missing (`associatedEntity` error).
+  - Preferred recreate path: account `515206638` (ACTIVE Luxoranova) with org author `106354978` — **not connected** on this Adspirer login yet.
+  - Do not sponsor org `108193008` from account `515206638` unless Campaign Manager confirms that pairing.
 - TikTok Ads: not connected
 
 ## Budget & Guardrails
 
 - Monthly total: Not specified — ask before scaling
-- Product-demo starter: ₹2,500/day INR on account `558479898` (USD $30 is invalid — account currency is INR)
-- Campaigns on a DRAFT account must be created as DRAFT (PAUSED rejected by LinkedIn)
+- LinkedIn starter on account `558479898`: **₹2,500/day INR** (never USD `$30` on this account)
+- Campaign status: `DRAFT` while account is DRAFT; `PAUSED` only when account is ACTIVE. Activate only with explicit founder approval.
 - Max CPC / Target CPA / Min ROAS: Not specified
 
 ## KPI Targets
 
-- Primary goal: product demo requests (WEBSITE_VISIT + REQUEST_DEMO)
+- Interim primary KPI (matches `WEBSITE_VISIT`): website visits / REQUEST_DEMO clicks
+- Future primary KPI (after demo-capture landing + conversion setup): demo requests / form submissions
 - Target metrics: Not specified — establish after first learning period
 
 ## Current Performance Snapshot
@@ -44,9 +48,9 @@ LUXOR9 is an enterprise AI operating system (Intelligence Infrastructure) from L
 ## Key Findings from Existing Campaigns
 
 - No prior LinkedIn campaigns on the connected account.
-- Creative image uploaded successfully: asset bundle `linkedin_assets_d1cdcaab08094e81`, image URN `urn:li:image:D4E10AQF_MgjczX9H-Q` (bundle TTL ~60 minutes from upload).
-- Campaign create blocked on account `558479898`: LinkedIn requires `/Campaign/associatedEntity` (company page association) which this DRAFT Boost account does not satisfy via Adspirer. Also: currency INR; status must be DRAFT while account is DRAFT.
-- Unblock path: connect ACTIVE Luxoranova ad account `515206638` at https://adspirer.ai/connections?platform=linkedin_ads (or finish Boost account setup / org association in Campaign Manager), then recreate with the approved draft.
+- Creative image uploaded successfully: asset bundle `linkedin_assets_d1cdcaab08094e81`, image URN `urn:li:image:D4E10AQF_MgjczX9H-Q` (bundle TTL ~60 minutes from upload; re-upload on recreate).
+- Campaign create blocked on account `558479898`: LinkedIn requires `/Campaign/associatedEntity`; also DRAFT status + INR currency constraints.
+- Unblock path: connect ACTIVE account `515206638` at https://adspirer.ai/connections?platform=linkedin_ads (org `106354978`), or finish Boost account company association in Campaign Manager, then recreate from `docs/ads/LINKEDIN_PRODUCT_DEMO_DRAFT.md`.
 
 ## Competitors
 
@@ -60,11 +64,12 @@ LUXOR9 is an enterprise AI operating system (Intelligence Infrastructure) from L
 
 - Brand identity source: `docs/brand/LUXOR9_GLOBAL_BRAND_IDENTITY.md`
 - Marketing copy source: `apps/control-tower/lib/marketing-copy.ts`
-- Landing default for ads: `https://luxor9.com`
+- Approved LinkedIn recreate pack (full copy + settings): `docs/ads/LINKEDIN_PRODUCT_DEMO_DRAFT.md`
+- Interim landing: `https://luxor9.com` (awareness only). Do not activate spend until a page collects demo requests.
 - LinkedIn creative asset: `apps/control-tower/public/brand/luxor9-linkedin-demo-1200x627.jpg` (from `luxor_arch_dubai.jpg`)
 - Conversion action primary/secondary setup is configured manually in Google Ads UI (not via Adspirer) when Google is connected
 - Campaign creation should be considered complete only after post-create verification of ads
 
 ## Strategy
 
-Active strategy directives are maintained in `STRATEGY.md`. All skills and agents read that file before campaign creation, keyword research, and ad copy generation.
+Active strategy directives are maintained in `STRATEGY.md`. Before any campaign creation, keyword research, audience targeting, budget change, or ad copy generation, agents and skills MUST read `BRAND.md` and `STRATEGY.md` (and the recreate pack under `docs/ads/` when present).
