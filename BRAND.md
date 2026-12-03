@@ -20,13 +20,14 @@ LUXOR9 is an enterprise AI operating system (Intelligence Infrastructure) from L
 
 - Google Ads: not connected
 - Meta Ads: not connected
-- LinkedIn Ads: connected — account `558479898` (primary on this login); org LuxoraNova Fintech Private Limited `108193008`; also org `106354978` / account `515206638` listed but not usable on this login
+- LinkedIn Ads: connected — account `558479898` (primary on this login; **DRAFT**, currency **INR**); org LuxoraNova Fintech Private Limited `108193008`; also org `106354978` / account `515206638` ACTIVE but **not connected** on this login (Adspirer rejects that account id)
 - TikTok Ads: not connected
 
 ## Budget & Guardrails
 
 - Monthly total: Not specified — ask before scaling
-- Product-demo starter: $30/day, campaigns created PAUSED
+- Product-demo starter: ₹2,500/day INR on account `558479898` (USD $30 is invalid — account currency is INR)
+- Campaigns on a DRAFT account must be created as DRAFT (PAUSED rejected by LinkedIn)
 - Max CPC / Target CPA / Min ROAS: Not specified
 
 ## KPI Targets
@@ -38,12 +39,14 @@ LUXOR9 is an enterprise AI operating system (Intelligence Infrastructure) from L
 
 | Platform | Campaigns | Monthly Spend | CTR | CPA | ROAS |
 |----------|-----------|---------------|-----|-----|------|
-| LinkedIn | none prior to product-demo create | — | — | — | — |
+| LinkedIn | none created yet (blocked) | — | — | — | — |
 
 ## Key Findings from Existing Campaigns
 
 - No prior LinkedIn campaigns on the connected account.
-- Recommendation: keep first product-demo campaign paused until creative, landing, and budget are reviewed in Campaign Manager.
+- Creative image uploaded successfully: asset bundle `linkedin_assets_d1cdcaab08094e81`, image URN `urn:li:image:D4E10AQF_MgjczX9H-Q` (bundle TTL ~60 minutes from upload).
+- Campaign create blocked on account `558479898`: LinkedIn requires `/Campaign/associatedEntity` (company page association) which this DRAFT Boost account does not satisfy via Adspirer. Also: currency INR; status must be DRAFT while account is DRAFT.
+- Unblock path: connect ACTIVE Luxoranova ad account `515206638` at https://adspirer.ai/connections?platform=linkedin_ads (or finish Boost account setup / org association in Campaign Manager), then recreate with the approved draft.
 
 ## Competitors
 

@@ -30,7 +30,8 @@
 - Company size: 51–200, 201–500, 501–1000, 1001–5000.
 - Industries: Real Estate + Software Development.
 - Org author: LuxoraNova Fintech Private Limited (`108193008`).
-- Starter budget: $30/day USD.
+- Starter budget: ₹2,500/day INR on connected account `558479898` (account currency INR).
+- Do not create campaigns on this login until ACTIVE account `515206638` is connected or DRAFT Boost account gains a valid associated company entity.
 
 ### TikTok Ads
 

@@ -12,4 +12,5 @@
 
 ## Decision Log
 
-- 2026-12-03: Created paused LinkedIn product-demo campaign plan for org 108193008 / account 558479898, $30/day, UAE+India, Manager–CXO.
+- 2026-12-03: Attempted LinkedIn product-demo create for org 108193008 / account 558479898. Image upload OK. Campaign create failed: missing associatedEntity; account DRAFT + INR. Need ACTIVE account 515206638 connected (or Boost account org association fixed) before retry.
+- Approved draft (ready to recreate): WEBSITE_VISIT, REQUEST_DEMO, UAE+India, Manager–CXO, RE+Software industries, ₹2500/day DRAFT, 4 brand-safe copy variants, image urn:li:image:D4E10AQF_MgjczX9H-Q (re-upload if expired).
