@@ -1,0 +1,4 @@
+cd apps/api && . .venv/bin/activate && AUTH_DISABLED_FOR_TESTS=true ENVIRONMENT=development pytest -q
+..........................................                               [100%]
+42 passed in 1.70s
+EXIT:0
