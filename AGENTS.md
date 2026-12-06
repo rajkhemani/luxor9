@@ -43,6 +43,12 @@ The first commercial vertical is a Dubai real-estate developer edition. The firs
 - Do not add dependencies without stating why, checking maintenance and licensing, and recording the choice.
 - Do not invent external API behavior. Verify current provider documentation before integrating.
 
+## Paid media / Adspirer
+
+- Before any campaign creation, keyword research, audience targeting, budget change, or ad copy work, read `BRAND.md` and `STRATEGY.md` at the repo root.
+- When present, also read the recreate pack under `docs/ads/` (for example `docs/ads/LINKEDIN_PRODUCT_DEMO_DRAFT.md`).
+- Match LinkedIn account currency and account status (`DRAFT` vs `ACTIVE`) when setting budget and campaign status. Do not activate paid delivery without explicit founder approval of the specific action.
+
 ## Execution boundaries
 
 - Do not send emails, publish campaigns, message customers, spend money, modify production CRM/ERP records, or deploy to production unless the user explicitly approves the specific action.
