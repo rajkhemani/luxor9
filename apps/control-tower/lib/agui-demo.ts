@@ -74,7 +74,7 @@ export function buildAguiCmoEvents(payload: AguiRunPayload): Array<Record<string
     product_type: "residential",
   });
 
-  if (result.workflow.status === "awaiting_blueprint_approval") {
+  if (result.workflow.status === "draft" || result.workflow.status === "awaiting_blueprint_approval") {
     threads.set(threadId, result.workflow.id);
   } else {
     threads.delete(threadId);
