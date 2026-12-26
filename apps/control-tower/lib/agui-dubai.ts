@@ -1,9 +1,11 @@
 import { EventType } from "@ag-ui/client";
 import {
+  DEFAULT_DEMO_SCOPE,
   createDraftWorkflow,
   executeApprovedBlueprint,
   getDemoState,
 } from "./demo-store";
+import { resolveDemoScope } from "./require-user";
 import {
   evaluateDubaiTurn,
   type DubaiThreadState,
@@ -80,21 +82,23 @@ function extractLastUserText(messages?: AguiMessage[]): string {
  */
 export function buildAguiDubaiEvents(
   payload: AguiRunPayload,
+  scopeKey = DEFAULT_DEMO_SCOPE,
 ): Array<Record<string, unknown>> {
   const threadId = payload.threadId || "thread_dubai_default";
+  const scopedThreadKey = `${scopeKey}::${threadId}`;
   const runId = payload.runId || `run_dubai_${Date.now()}`;
   const messageId = `msg_${runId}`;
   const userText = extractLastUserText(payload.messages) || "Launch my new project";
 
   const threads = getDubaiThreadMap();
-  const prevState = threads.get(threadId) || INITIAL_THREAD_STATE;
+  const prevState = threads.get(scopedThreadKey) || INITIAL_THREAD_STATE;
 
   const { nextState, replyText, toolCalls } = evaluateDubaiTurn(userText, prevState);
-  threads.set(threadId, nextState);
+  threads.set(scopedThreadKey, nextState);
 
-  // Sync approved Dubai runs into the shared Control Tower demo store
+  // Sync approved Dubai runs into the caller's scoped Control Tower demo store
   if (nextState.stage === "approved" && nextState.blueprint && nextState.proof) {
-    const demoState = getDemoState();
+    const demoState = getDemoState(scopeKey);
     const wf = createDraftWorkflow(
       `${nextState.blueprint.project}: ${nextState.blueprint.problem}`,
       {
@@ -155,8 +159,11 @@ export function buildAguiDubaiEvents(
   return events;
 }
 
-export function buildAguiDubaiResponse(payload: AguiRunPayload): Response {
-  const events = buildAguiDubaiEvents(payload);
+export function buildAguiDubaiResponse(
+  payload: AguiRunPayload,
+  scopeKey = DEFAULT_DEMO_SCOPE,
+): Response {
+  const events = buildAguiDubaiEvents(payload, scopeKey);
   const body = events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
   return new Response(body, {
     status: 200,
@@ -171,6 +178,9 @@ export async function localAguiDubaiFetch(
   _url: string,
   init: RequestInit,
 ): Promise<Response> {
+  const scope = await resolveDemoScope();
+  if (!scope.ok) return scope.response;
+
   let payload: AguiRunPayload = {};
   if (typeof init.body === "string") {
     try {
@@ -179,5 +189,5 @@ export async function localAguiDubaiFetch(
       payload = {};
     }
   }
-  return buildAguiDubaiResponse(payload);
+  return buildAguiDubaiResponse(payload, scope.scopeKey);
 }

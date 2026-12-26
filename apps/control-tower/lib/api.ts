@@ -7,6 +7,7 @@ import {
   listAgents,
 } from "./demo-store";
 import { buildAuthHeaders, type TokenGetter } from "./auth-headers";
+import { allowDemoAuthHeader } from "./auth-mode";
 
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
@@ -18,7 +19,7 @@ export function setApiTokenGetter(getter: TokenGetter | undefined) {
 }
 
 function useLocalServerStore(): boolean {
-  return !API_BASE && typeof window === "undefined";
+  return !API_BASE && typeof window === "undefined" && allowDemoAuthHeader();
 }
 
 /** Local/same-origin chat path — Interview Me gate, never draft-on-first-message. */

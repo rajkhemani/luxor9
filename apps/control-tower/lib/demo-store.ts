@@ -35,7 +35,10 @@ export type MeteringItem = {
   units: number;
 };
 
+export const DEFAULT_DEMO_SCOPE = "local_demo";
+
 type DemoState = {
+  tenantId: string;
   seq: number;
   workflows: Workflow[];
   approvals: ApprovalItem[];
@@ -60,13 +63,14 @@ const CMO_PACK = {
   ],
 };
 
-function createInitialState(): DemoState {
+function createInitialState(scopeKey = DEFAULT_DEMO_SCOPE): DemoState {
+  const tenantId = scopeKey === DEFAULT_DEMO_SCOPE ? "tenant_demo_dubai" : scopeKey;
   const seedWorkflowId = "wf_dubai_creek_001";
   const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 
   const seedWorkflow: Workflow = {
     id: seedWorkflowId,
-    tenant_id: "tenant_demo_dubai",
+    tenant_id: tenantId,
     objective:
       "Market-to-launch intelligence for a Dubai Creek Harbour residential tower (synthetic demo brief)",
     status: "awaiting_publish_approval",
@@ -115,6 +119,7 @@ function createInitialState(): DemoState {
   };
 
   return {
+    tenantId,
     seq: 2,
     workflows: [seedWorkflow],
     approvals: [
@@ -188,18 +193,38 @@ function createInitialState(): DemoState {
   };
 }
 
-const globalForDemo = globalThis as typeof globalThis & { __luxor9DemoState?: DemoState };
+const globalForDemo = globalThis as typeof globalThis & {
+  __luxor9DemoStates?: Map<string, DemoState>;
+};
 
-export function getDemoState(): DemoState {
-  if (!globalForDemo.__luxor9DemoState) {
-    globalForDemo.__luxor9DemoState = createInitialState();
+function getDemoStateMap(): Map<string, DemoState> {
+  if (!globalForDemo.__luxor9DemoStates) {
+    globalForDemo.__luxor9DemoStates = new Map<string, DemoState>();
   }
-  return globalForDemo.__luxor9DemoState;
+  return globalForDemo.__luxor9DemoStates;
 }
 
-export function resetDemoState(): DemoState {
-  globalForDemo.__luxor9DemoState = createInitialState();
-  return globalForDemo.__luxor9DemoState;
+export function getDemoState(scopeKey = DEFAULT_DEMO_SCOPE): DemoState {
+  const states = getDemoStateMap();
+  let state = states.get(scopeKey);
+  if (!state) {
+    state = createInitialState(scopeKey);
+    states.set(scopeKey, state);
+  }
+  return state;
+}
+
+export function resetDemoState(scopeKey?: string): DemoState {
+  const states = getDemoStateMap();
+  if (scopeKey) {
+    const fresh = createInitialState(scopeKey);
+    states.set(scopeKey, fresh);
+    return fresh;
+  }
+  states.clear();
+  const fresh = createInitialState(DEFAULT_DEMO_SCOPE);
+  states.set(DEFAULT_DEMO_SCOPE, fresh);
+  return fresh;
 }
 
 export function getOverview(state = getDemoState()): OverviewData {
@@ -373,7 +398,7 @@ function createInterviewWorkflow(
   };
   const wf: Workflow = {
     id,
-    tenant_id: "tenant_demo_dubai",
+    tenant_id: state.tenantId,
     objective,
     status: "draft",
     pack: "cmo_re",

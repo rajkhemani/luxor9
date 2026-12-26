@@ -1,5 +1,6 @@
 import { EventType } from "@ag-ui/client";
-import { handleChatMessage } from "./demo-store";
+import { DEFAULT_DEMO_SCOPE, getDemoState, handleChatMessage } from "./demo-store";
+import { resolveDemoScope } from "./require-user";
 
 type AguiMessage = {
   id?: string;
@@ -58,8 +59,12 @@ function extractLastUserText(messages?: AguiMessage[]): string {
   return "";
 }
 
-export function buildAguiCmoEvents(payload: AguiRunPayload): Array<Record<string, unknown>> {
+export function buildAguiCmoEvents(
+  payload: AguiRunPayload,
+  scopeKey = DEFAULT_DEMO_SCOPE,
+): Array<Record<string, unknown>> {
   const threadId = payload.threadId || "thread_demo_default";
+  const scopedThreadKey = `${scopeKey}::${threadId}`;
   const runId = payload.runId || `run_${Date.now()}`;
   const messageId = `msg_${runId}`;
   const userText =
@@ -67,17 +72,23 @@ export function buildAguiCmoEvents(payload: AguiRunPayload): Array<Record<string
     "Dubai real-estate market-to-launch intelligence";
 
   const threads = getThreadMap();
-  const activeWorkflowId = threads.get(threadId);
+  const activeWorkflowId = threads.get(scopedThreadKey);
+  const state = getDemoState(scopeKey);
 
-  const result = handleChatMessage(userText, activeWorkflowId, {
-    location: "Dubai",
-    product_type: "residential",
-  });
+  const result = handleChatMessage(
+    userText,
+    activeWorkflowId,
+    {
+      location: "Dubai",
+      product_type: "residential",
+    },
+    state,
+  );
 
   if (result.workflow.status === "draft" || result.workflow.status === "awaiting_blueprint_approval") {
-    threads.set(threadId, result.workflow.id);
+    threads.set(scopedThreadKey, result.workflow.id);
   } else {
-    threads.delete(threadId);
+    threads.delete(scopedThreadKey);
   }
 
   return [
@@ -89,8 +100,11 @@ export function buildAguiCmoEvents(payload: AguiRunPayload): Array<Record<string
   ];
 }
 
-export function buildAguiCmoResponse(payload: AguiRunPayload): Response {
-  const events = buildAguiCmoEvents(payload);
+export function buildAguiCmoResponse(
+  payload: AguiRunPayload,
+  scopeKey = DEFAULT_DEMO_SCOPE,
+): Response {
+  const events = buildAguiCmoEvents(payload, scopeKey);
   const body = events.map((event) => `data: ${JSON.stringify(event)}\n\n`).join("");
   return new Response(body, {
     status: 200,
@@ -105,6 +119,9 @@ export async function localAguiCmoFetch(
   _url: string,
   init: RequestInit,
 ): Promise<Response> {
+  const scope = await resolveDemoScope();
+  if (!scope.ok) return scope.response;
+
   let payload: AguiRunPayload = {};
   if (typeof init.body === "string") {
     try {
@@ -113,5 +130,5 @@ export async function localAguiCmoFetch(
       payload = {};
     }
   }
-  return buildAguiCmoResponse(payload);
+  return buildAguiCmoResponse(payload, scope.scopeKey);
 }

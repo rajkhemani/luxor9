@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { client } from "@/lib/api";
+import { serverClient } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
 export default async function WorkflowsPage() {
-  const workflows = await client.workflows().catch(() => []);
+  const workflows = await serverClient.workflows().catch(() => []);
   return (
     <section>
       <h1>Workflows</h1>

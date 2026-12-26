@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { resolveDemoScope } from "@/lib/require-user";
 import {
   buildProofRecord,
   buildSimpleBlueprint,
@@ -18,6 +19,9 @@ type SimpleBlueprintBody = {
 };
 
 export async function POST(req: NextRequest) {
+  const scope = await resolveDemoScope();
+  if (!scope.ok) return scope.response;
+
   let body: SimpleBlueprintBody;
   try {
     body = (await req.json()) as SimpleBlueprintBody;
@@ -39,7 +43,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const state = getDemoState();
+    const state = getDemoState(scope.scopeKey);
     const wf = createDraftWorkflow(
       `${bp.project}: ${bp.problem}`,
       {
