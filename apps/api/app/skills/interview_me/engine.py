@@ -86,7 +86,7 @@ def _bump_confidence(state: dict[str, Any], guardrails: InterviewGuardrails) -> 
     )
     # 3 substantive answers + 3 filled fields → 25+45+30 = 100 (≥ default 95).
     base = 25 + len(substantive) * 15 + filled * 10
-    return min(99, base)
+    return min(100, base)
 
 
 def _format_question(q_text: str, guess: str, hypothesis: str, confidence: int, reason: str) -> str:
@@ -248,11 +248,7 @@ class InterviewEngine:
 
         next_q = next((q for q in self.questions if q.id not in asked_ids), None)
         if next_q is None:
-            if (
-                asked_n >= self.effective_min
-                and int(state["confidence"]) >= self.guardrails.confidence_threshold
-            ) or asked_n >= self.guardrails.max_questions:
-                return self._enter_restate(state)
+            state["questions_asked"] = asked_n + 1
             state["pending_field"] = None
             state["phase"] = "questioning"
             reply = (

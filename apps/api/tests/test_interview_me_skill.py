@@ -67,6 +67,15 @@ async def test_yes_during_questioning_accepts_guess_not_blueprint(client):
     assert len(statement[pending]) > 3
 
 
+def test_full_confidence_threshold_is_reachable():
+    engine = InterviewEngine(InterviewGuardrails(confidence_threshold=100))
+    turn = engine.start("Dubai Marina project")
+    for _ in range(3):
+        turn = engine.continue_(turn.state, "yes")
+    assert turn.awaiting == "interview_confirm"
+    assert turn.state["confidence"] == 100
+
+
 def test_no_during_questioning_rejects_guess_without_storing_no():
     engine = InterviewEngine(InterviewGuardrails(min_questions=2, confidence_threshold=80))
     started = engine.start("Automate Dubai launch")
