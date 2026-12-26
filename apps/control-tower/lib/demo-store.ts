@@ -772,7 +772,10 @@ export function previewDubaiApproveLiveRead(
   const wf = state.workflows.find((w) => w.id === workflowId) ?? state.workflows[0];
   const overview = getOverview(state);
   const evidence = state.evidenceByWorkflow[wf?.id ?? workflowId] ?? [];
-  const claims = state.claimsByWorkflow[wf?.id ?? workflowId] ?? [];
+  const claims = (state.claimsByWorkflow[wf?.id ?? workflowId] ?? []).map((claim) => ({
+    ...claim,
+    status: "UNVERIFIED" as const,
+  }));
   const approval =
     state.approvals.find((a) => a.workflow_id === (wf?.id ?? workflowId) && a.status === "pending") ??
     state.approvals.find((a) => a.workflow_id === (wf?.id ?? workflowId)) ??

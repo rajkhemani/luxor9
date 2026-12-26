@@ -141,7 +141,7 @@ describe("control tower in-memory demo store", () => {
     expect(payload.mode).toBe("preview_mock");
     expect(payload.workflow_id).toBe("wf_dubai_creek_001");
     expect(payload.evidence.length).toBeGreaterThan(0);
-    expect(payload.claims.some((c) => c.status === "UNVERIFIED")).toBe(true);
+    expect(payload.claims.every((c) => c.status === "UNVERIFIED")).toBe(true);
     expect(payload.display.objective).toContain("Dubai");
   });
 });
