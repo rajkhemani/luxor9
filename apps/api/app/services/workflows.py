@@ -107,6 +107,7 @@ async def save_workflow_context(
         .where(Workflow.id == workflow_id, Workflow.tenant_id == tenant_id)
         .options(selectinload(Workflow.blueprint))
         .with_for_update()
+        .execution_options(populate_existing=True)
     )
     wf = result.scalar_one_or_none()
     if wf is None:
@@ -161,6 +162,7 @@ async def attach_blueprint_after_interview(
         .where(Workflow.id == workflow_id, Workflow.tenant_id == principal.tenant_id)
         .options(selectinload(Workflow.blueprint))
         .with_for_update()
+        .execution_options(populate_existing=True)
     )
     wf = result.scalar_one_or_none()
     if wf is None:
@@ -305,6 +307,7 @@ async def decide_blueprint(
         .where(Workflow.id == workflow_id, Workflow.tenant_id == principal.tenant_id)
         .options(selectinload(Workflow.blueprint))
         .with_for_update()
+        .execution_options(populate_existing=True)
     )
     wf = result.scalar_one_or_none()
     if wf is None or wf.blueprint is None:

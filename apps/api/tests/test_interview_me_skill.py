@@ -6,6 +6,36 @@ from app.skills.interview_me.engine import InterviewEngine
 from app.skills.interview_me.guardrails import InterviewGuardrails, resolve_guardrails
 
 
+async def test_locked_workflow_refreshes_stale_interview_and_decision(db_engine):
+    from sqlalchemy import update
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    from app.auth import Principal
+    from app.models.entities import RoleName, Workflow, WorkflowStatus
+    from app.services import workflows
+
+    actor = Principal("user_demo_admin", "demo", "demo@example.com", "Demo",
+                      "tenant_demo_dubai", "Dubai", RoleName.admin)
+    async with async_sessionmaker(db_engine, expire_on_commit=False)() as db:
+        wf = await workflows.create_interview_workflow(db, actor, "Dubai launch", {})
+        confirmed = {"interview_confirmed": True, "intent": {"user": "Marketing"}}
+        # Simulate a committed change while the original ORM object is still cached.
+        update_row = update(Workflow).where(Workflow.id == wf.id).execution_options(synchronize_session=False)
+        await db.execute(update_row.values(context=confirmed))
+        await db.commit()
+        saved = await workflows.save_workflow_context(db, actor.tenant_id, wf.id, {})
+        assert saved.context == confirmed
+
+        pending = await workflows.create_workflow_with_blueprint(db, actor, "Dubai launch", {})
+        await db.execute(
+            update(Workflow).where(Workflow.id == pending.id)
+            .values(status=WorkflowStatus.running).execution_options(synchronize_session=False)
+        )
+        await db.commit()
+        with pytest.raises(ValueError, match="blueprint_not_awaiting"):
+            await workflows.decide_blueprint(db, actor, pending.id, "approve")
+
+
 @pytest.mark.asyncio
 async def test_yes_during_questioning_accepts_guess_not_blueprint(client):
     """Bare 'yes' accepts the GUESS for the pending field — never drafts a blueprint."""
