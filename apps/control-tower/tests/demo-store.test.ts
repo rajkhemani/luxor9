@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { localInterviewChat } from "../lib/api";
 import {
+  createDraftWorkflow,
   decideApproval,
   getDemoState,
   getOverview,
@@ -12,6 +13,11 @@ import {
 describe("control tower in-memory demo store", () => {
   beforeEach(() => {
     resetDemoState();
+  });
+  it("keeps synthetic shortcuts free of fabricated interview confirmation", () => {
+    const draft = createDraftWorkflow("Dubai launch");
+    expect(draft.context).not.toHaveProperty("interview_confirmed", true);
+    expect(draft.context).not.toHaveProperty("intent");
   });
 
   it("seeds an active Dubai Creek Harbour workflow with pending publish approval", () => {

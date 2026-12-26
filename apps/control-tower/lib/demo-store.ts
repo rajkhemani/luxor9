@@ -393,15 +393,8 @@ function attachDemoBlueprint(wf: Workflow, state = getDemoState()): Workflow {
   const n = state.seq++;
   const location = String((wf.context as { location?: string }).location || "Dubai");
   const productType = String((wf.context as { product_type?: string }).product_type || "residential");
-  const interview = (wf.context as { interview?: { statement?: Record<string, string> } }).interview;
-  const statement = interview?.statement || {};
   const objective = wf.objective;
   wf.status = "awaiting_blueprint_approval";
-  wf.context = {
-    ...wf.context,
-    interview_confirmed: true,
-    intent: statement,
-  };
   wf.blueprint = {
     id: `bp_${String(n).padStart(3, "0")}`,
     workflow_id: wf.id,
@@ -495,6 +488,7 @@ function continueDemoInterview(
   if (interview.phase === "restate") {
     if (yes.has(normalized)) {
       interview.phase = "confirmed";
+      wf.context = { ...wf.context, interview_confirmed: true, intent: interview.statement };
       const drafted = attachDemoBlueprint(wf, state);
       return {
         reply:
