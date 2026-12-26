@@ -11,6 +11,13 @@ import {
 } from "../lib/demo-store";
 
 describe("control tower in-memory demo store", () => {
+  it("assigns distinct workflow and blueprint links across fresh accounts", () => {
+    const first = createDraftWorkflow("Launch", {}, getDemoState("first"));
+    const second = createDraftWorkflow("Launch", {}, getDemoState("second"));
+    expect(first.id).not.toBe(second.id);
+    expect(first.blueprint?.id).not.toBe(second.blueprint?.id);
+  });
+
   beforeEach(() => {
     resetDemoState();
   });

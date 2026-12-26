@@ -39,7 +39,6 @@ export const DEFAULT_DEMO_SCOPE = "local_demo";
 
 type DemoState = {
   tenantId: string;
-  seq: number;
   workflows: Workflow[];
   approvals: ApprovalItem[];
   evidenceByWorkflow: Record<string, EvidenceItem[]>;
@@ -120,7 +119,6 @@ function createInitialState(scopeKey = DEFAULT_DEMO_SCOPE): DemoState {
 
   return {
     tenantId,
-    seq: 2,
     workflows: [seedWorkflow],
     approvals: [
       {
@@ -379,8 +377,7 @@ function createInterviewWorkflow(
   context: Record<string, unknown> = { location: "Dubai", product_type: "residential" },
   state = getDemoState(),
 ): { reply: string; workflow: Workflow; awaiting: string } {
-  const n = state.seq++;
-  const id = `wf_cmo_${String(n).padStart(3, "0")}`;
+  const id = `wf_cmo_${crypto.randomUUID()}`;
   const q0 = DEMO_INTERVIEW_QUESTIONS[0];
   const hypothesis = `You want governed automation for: ${objective.slice(0, 180)}.`;
   const interview = {
@@ -416,13 +413,12 @@ function createInterviewWorkflow(
 }
 
 function attachDemoBlueprint(wf: Workflow, state = getDemoState()): Workflow {
-  const n = state.seq++;
   const location = String((wf.context as { location?: string }).location || "Dubai");
   const productType = String((wf.context as { product_type?: string }).product_type || "residential");
   const objective = wf.objective;
   wf.status = "awaiting_blueprint_approval";
   wf.blueprint = {
-    id: `bp_${String(n).padStart(3, "0")}`,
+    id: `bp_${wf.id}`,
     workflow_id: wf.id,
     status: "pending",
     title: `Market-to-Launch Intelligence — ${location}`,
@@ -439,7 +435,7 @@ function attachDemoBlueprint(wf: Workflow, state = getDemoState()): Workflow {
     },
   };
   state.metering.unshift({
-    id: `mtr_${Date.now()}_${n}`,
+    id: `mtr_blueprint_${wf.id}`,
     event_name: "workflow.blueprint.created",
     workflow_id: wf.id,
     units: 1,

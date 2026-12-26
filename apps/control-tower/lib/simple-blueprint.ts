@@ -345,7 +345,7 @@ export function buildProofRecord(
   startedAtIso: string,
 ): ProofRecord {
   return {
-    proofId: `PROOF-${workflowId.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase()}`,
+    proofId: `PROOF-${workflowId}`,
     workflowId,
     startedAtIso,
     plannedSummary: `${blueprint.project} — ${blueprint.problem}`,

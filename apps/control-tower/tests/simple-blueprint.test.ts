@@ -73,6 +73,10 @@ describe("simple-blueprint engine", () => {
     const proof = buildProofRecord(bp, "wf_cmo_009", "2026-11-22T18:30:00.000Z");
 
     expect(proof.proofId).toMatch(/^PROOF-/);
+    const started = "2026-11-22T18:30:00.000Z";
+    const other = buildProofRecord(bp, "wf_cmo_10000000-0000-4000-8000-000000abcdef", started);
+    const sameSuffix = buildProofRecord(bp, "wf_cmo_20000000-0000-4000-8000-000000abcdef", started);
+    expect(other.proofId).not.toBe(sameSuffix.proofId);
     expect(proof.approvedBuildList).toEqual(["Brochure", "Posts", "Follow up"]);
     expect(proof.buildingNow).toHaveLength(3);
 
