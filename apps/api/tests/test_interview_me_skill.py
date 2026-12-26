@@ -18,6 +18,14 @@ async def test_locked_workflow_refreshes_stale_interview_and_decision(db_engine)
                       "tenant_demo_dubai", "Dubai", RoleName.admin)
     async with async_sessionmaker(db_engine, expire_on_commit=False)() as db:
         wf = await workflows.create_interview_workflow(db, actor, "Dubai launch", {})
+        with pytest.raises(ValueError, match="confirmation"):
+            await workflows.attach_blueprint_after_interview(db, actor, wf.id)
+        snapshot = {"interview": {"phase": "confirmed", "statement": {"user": "Marketing"}}}
+        await workflows.save_workflow_context(db, actor.tenant_id, wf.id, snapshot)
+        late = {"interview": {"phase": "restate", "statement": {"user": "Other"}}}
+        saved = await workflows.save_workflow_context(db, actor.tenant_id, wf.id, late)
+        assert saved.context == snapshot
+
         confirmed = {"interview_confirmed": True, "intent": {"user": "Marketing"}}
         # Simulate a committed change while the original ORM object is still cached.
         update_row = update(Workflow).where(Workflow.id == wf.id).execution_options(synchronize_session=False)

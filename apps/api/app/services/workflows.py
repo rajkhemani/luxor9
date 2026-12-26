@@ -114,6 +114,9 @@ async def save_workflow_context(
         raise ValueError("Workflow not found")
     current = dict(wf.context or {})
     incoming = dict(context or {})
+    # Freeze the exact accepted summary even between the save and attach commits.
+    if (current.get("interview") or {}).get("phase") == "confirmed":
+        incoming["interview"] = current["interview"]
     if current.get("interview_confirmed") or current.get("intent"):
         # Preserve confirmation artifacts; only refresh interview if still advancing.
         skip = {"intent", "interview_confirmed"}
@@ -177,6 +180,8 @@ async def attach_blueprint_after_interview(
 
     ctx = dict(wf.context or {})
     obj = objective or wf.objective
+    if (ctx.get("interview") or {}).get("phase") != "confirmed":
+        raise ValueError("Blueprint requires interview confirmation")
     statement = (ctx.get("interview") or {}).get("statement") or {}
     enriched = {
         **ctx,
