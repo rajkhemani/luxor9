@@ -287,6 +287,8 @@ const DEMO_FIELD_MARKERS: Array<[string, string[]]> = [
   [
     "user",
     [
+      "user:",
+      "user is",
       "for our marketing",
       "for our sales",
       "for the sales",
@@ -502,6 +504,13 @@ function continueDemoInterview(
           `Reply **approve** to dispatch the CMO hierarchy, or **decline** to cancel.`,
         workflow: drafted,
         awaiting: "blueprint_approval",
+      };
+    }
+    if (normalized === "refine") {
+      return {
+        reply: "Tell me what to change in the summary, e.g. User: finance team.",
+        workflow: wf,
+        awaiting: "interview_confirm",
       };
     }
     if (no.has(normalized)) {

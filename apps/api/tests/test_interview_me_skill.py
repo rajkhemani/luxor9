@@ -67,6 +67,19 @@ async def test_yes_during_questioning_accepts_guess_not_blueprint(client):
     assert len(statement[pending]) > 3
 
 
+def test_refine_keeps_the_summary_open_for_labeled_corrections():
+    engine = InterviewEngine(InterviewGuardrails())
+    turn = engine.start("Dubai Marina project")
+    for _ in range(3):
+        turn = engine.continue_(turn.state, "yes")
+    constraint = turn.state["statement"]["constraint"]
+    refine = engine.continue_(turn.state, "refine")
+    assert refine.awaiting == "interview_confirm"
+    edited = engine.continue_(refine.state, "User: finance team")
+    assert edited.state["statement"]["user"] == "finance team"
+    assert edited.state["statement"]["constraint"] == constraint
+
+
 def test_full_confidence_threshold_is_reachable():
     engine = InterviewEngine(InterviewGuardrails(confidence_threshold=100))
     turn = engine.start("Dubai Marina project")

@@ -27,6 +27,8 @@ _FIELD_MARKERS: list[tuple[str, tuple[str, ...]]] = [
     (
         "user",
         (
+            "user:",
+            "user is",
             "for our marketing",
             "for our sales",
             "for the sales",
@@ -308,6 +310,12 @@ class InterviewEngine:
                     awaiting="interview_ready",
                     state=state,
                     ready_for_automation=True,
+                )
+            if lower == "refine":
+                return InterviewResult(
+                    reply="Tell me what to change in the summary, e.g. User: finance team.",
+                    awaiting="interview_confirm",
+                    state=state,
                 )
             if lower in _NO:
                 state["phase"] = "questioning"
