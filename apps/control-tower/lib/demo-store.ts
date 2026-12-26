@@ -288,7 +288,6 @@ const DEMO_FIELD_MARKERS: Array<[string, string[]]> = [
     "user",
     [
       "user:",
-      "user is",
       "for our marketing",
       "for our sales",
       "for the sales",

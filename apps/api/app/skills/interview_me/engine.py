@@ -28,7 +28,6 @@ _FIELD_MARKERS: list[tuple[str, tuple[str, ...]]] = [
         "user",
         (
             "user:",
-            "user is",
             "for our marketing",
             "for our sales",
             "for the sales",
