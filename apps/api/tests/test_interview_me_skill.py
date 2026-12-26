@@ -92,6 +92,10 @@ def test_refine_keeps_the_summary_open_for_labeled_corrections():
     correction = engine.continue_(note.state, "Outcome: ship report; User is the finance team")
     assert correction.state["statement"]["outcome"] == "ship report"
     assert correction.state["statement"]["user"] == "the finance team"
+    prose = "after payment, user is redirected to checkout"
+    revised = engine.continue_(correction.state, f"Outcome: {prose}")
+    assert revised.state["statement"]["outcome"] == prose
+    assert revised.state["statement"]["user"] == "the finance team"
 
 
 def test_full_confidence_threshold_is_reachable():

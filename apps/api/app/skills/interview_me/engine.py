@@ -142,8 +142,8 @@ def _extract_marked_value(message: str, markers: tuple[str, ...]) -> str | None:
 
 
 def _apply_keyword_fields(statement: dict[str, str], message: str, *, overwrite: bool) -> None:
-    # Only treat "user is" as a label at the start of a clause.
-    message = re.sub(r"(^|[;.!?,\n])\s*user\s+is\s+", r"\1User: ", message, flags=re.I)
+    # Only treat "user is" as a label at a field boundary (start, semicolon or newline).
+    message = re.sub(r"(^|[;\n])\s*user\s+is\s+", r"\1User: ", message, flags=re.I)
     for key, markers in _FIELD_MARKERS:
         extracted = _extract_marked_value(message, markers)
         if extracted is None:

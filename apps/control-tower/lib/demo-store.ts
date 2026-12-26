@@ -327,8 +327,8 @@ function applyDemoKeywordFields(
   message: string,
   overwrite: boolean,
 ): void {
-  // Match the API's clause boundaries so ordinary prose stays intact.
-  message = message.replace(/(^|[;.!?,\n])\s*user\s+is\s+/gi, "$1User: ");
+  // Match the API's field boundaries so ordinary prose stays intact.
+  message = message.replace(/(^|[;\n])\s*user\s+is\s+/gi, "$1User: ");
   for (const [key, markers] of DEMO_FIELD_MARKERS) {
     const extracted = extractMarkedValue(message, markers);
     if (!extracted) continue;
