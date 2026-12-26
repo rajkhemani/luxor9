@@ -178,8 +178,6 @@ async def attach_blueprint_after_interview(
     ctx = dict(wf.context or {})
     obj = objective or wf.objective
     statement = (ctx.get("interview") or {}).get("statement") or {}
-    if statement.get("outcome"):
-        obj = str(statement["outcome"])
     enriched = {
         **ctx,
         "interview_confirmed": True,

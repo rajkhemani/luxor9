@@ -395,8 +395,7 @@ function attachDemoBlueprint(wf: Workflow, state = getDemoState()): Workflow {
   const productType = String((wf.context as { product_type?: string }).product_type || "residential");
   const interview = (wf.context as { interview?: { statement?: Record<string, string> } }).interview;
   const statement = interview?.statement || {};
-  const objective = statement.outcome || wf.objective;
-  wf.objective = objective;
+  const objective = wf.objective;
   wf.status = "awaiting_blueprint_approval";
   wf.context = {
     ...wf.context,

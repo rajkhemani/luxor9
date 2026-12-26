@@ -233,7 +233,7 @@ async def test_interview_blocks_automation_until_confirmed(client):
 
     # Answer several interview turns with structured replies.
     answers = [
-        "For our sales and marketing team launching Creek Harbour apartments.",
+        "Outcome: launch plan; For our sales and marketing team launching Creek Harbour apartments.",
         "Success is a complete market/competitor pack with evidence gaps flagged.",
         "Constraint: stay in sandbox, no live ad spend.",
         "Out of scope: CRM writes and live channel publish.",
@@ -262,6 +262,7 @@ async def test_interview_blocks_automation_until_confirmed(client):
     )
     assert confirmed.status_code == 200
     final = confirmed.json()
+    assert final["workflow"]["objective"] == "Automate my Dubai launch marketing"
     assert final["awaiting"] == "blueprint_approval"
     assert final["workflow"]["status"] == "awaiting_blueprint_approval"
     assert final["workflow"]["blueprint"] is not None
