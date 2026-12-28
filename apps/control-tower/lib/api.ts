@@ -7,6 +7,7 @@ import {
   listAgents,
 } from "./demo-store";
 import { buildAuthHeaders, type TokenGetter } from "./auth-headers";
+import { allowDemoAuthHeader } from "./auth-mode";
 
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
@@ -18,7 +19,15 @@ export function setApiTokenGetter(getter: TokenGetter | undefined) {
 }
 
 function useLocalServerStore(): boolean {
-  return !API_BASE && typeof window === "undefined";
+  return !API_BASE && typeof window === "undefined" && allowDemoAuthHeader();
+}
+
+/** Local/same-origin chat path — Interview Me gate, never draft-on-first-message. */
+export function localInterviewChat(message: string, workflowId?: string) {
+  return handleChatMessage(message, workflowId, {
+    location: "Dubai",
+    product_type: "residential",
+  });
 }
 
 export type Workflow = {
@@ -169,14 +178,22 @@ export const client = {
     useLocalServerStore() ? listAgents() : api<Record<string, unknown>>("/api/v1/agents"),
   chat: async (message: string, workflowId?: string) => {
     if (useLocalServerStore()) {
-      return handleChatMessage(message, workflowId, { location: "Dubai", product_type: "residential" });
+      // Same-origin / no API_BASE: still Interview Me — never draft-on-first-message.
+      return localInterviewChat(message, workflowId);
     }
     return api<{ reply: string; workflow: Workflow; awaiting: string | null }>("/api/v1/chat", {
       method: "POST",
       body: JSON.stringify({
         message,
         workflow_id: workflowId,
-        context: { location: "Dubai", product_type: "residential" },
+        context: {
+          location: "Dubai",
+          product_type: "residential",
+          // Category only — min/confidence gates come from API settings.
+          interview_guardrails: {
+            category: "b2b_real_estate",
+          },
+        },
       }),
     });
   },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { client } from "@/lib/api";
+import { serverClient } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +9,7 @@ export default async function WorkflowDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const workflow = await client.workflow(id).catch(() => null);
+  const workflow = await serverClient.workflow(id).catch(() => null);
   if (!workflow) {
     return (
       <section>
@@ -19,8 +19,8 @@ export default async function WorkflowDetailPage({
     );
   }
   const [evidence, claims] = await Promise.all([
-    client.evidence(id).catch(() => []),
-    client.claims(id).catch(() => []),
+    serverClient.evidence(id).catch(() => []),
+    serverClient.claims(id).catch(() => []),
   ]);
 
   return (

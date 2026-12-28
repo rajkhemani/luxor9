@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { client } from "@/lib/api";
+import { serverClient } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
 export default async function OverviewPage() {
   let data;
   try {
-    data = await client.overview();
+    data = await serverClient.overview();
   } catch {
     return (
       <section>

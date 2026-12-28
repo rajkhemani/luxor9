@@ -1,9 +1,9 @@
-import { client } from "@/lib/api";
+import { serverClient } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
 export default async function AgentsPage() {
-  const data = await client.agents().catch(() => null);
+  const data = await serverClient.agents().catch(() => null);
   const pack = (data?.packs as Array<Record<string, unknown>> | undefined)?.[0];
   const specialists = (pack?.specialists as Array<Record<string, string>>) || [];
 

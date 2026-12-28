@@ -3,6 +3,25 @@ import { EventType } from "@ag-ui/client";
 import { buildAguiCmoEvents, buildAguiCmoResponse, resetAguiThreads } from "../lib/agui-demo";
 import { getDemoState, resetDemoState } from "../lib/demo-store";
 
+function confirmInterview(threadId: string) {
+  const answers = [
+    "For our sales and marketing launch team.",
+    "Success is an evidence-backed launch pack with gaps flagged.",
+    "Constraint: sandbox only, no live ad spend.",
+    "yes",
+  ];
+  const turns = answers.map((content, index) =>
+    buildAguiCmoEvents({
+      threadId,
+      runId: `interview_${index}`,
+      messages: [{ role: "user", content }],
+    }),
+  );
+  expect(turns.at(-1)?.[2].delta).toContain("drafted a governed blueprint");
+  expect(getDemoState().workflows[0].status).toBe("awaiting_blueprint_approval");
+  expect(getDemoState().workflows).toHaveLength(2);
+}
+
 describe("agui-demo", () => {
   beforeEach(() => {
     resetDemoState();
@@ -25,7 +44,9 @@ describe("agui-demo", () => {
     ]);
 
     const content = String(events[2].delta);
-    expect(content).toContain("Drafted blueprint");
+    expect(content).toContain("Q:");
+    expect(getDemoState().workflows[0].blueprint).toBeNull();
+    confirmInterview("thread_001");
     expect(getDemoState().workflows.length).toBe(2);
   });
 
@@ -36,6 +57,7 @@ describe("agui-demo", () => {
       messages: [{ role: "user", content: "Palm Jebel Ali villa launch" }],
     });
 
+    confirmInterview("thread_002");
     const response = buildAguiCmoResponse({
       threadId: "thread_002",
       runId: "run_002",
@@ -58,6 +80,7 @@ describe("agui-demo", () => {
       messages: [{ role: "user", content: "Downtown tower brief" }],
     });
 
+    confirmInterview("thread_003");
     const events = buildAguiCmoEvents({
       threadId: "thread_003",
       runId: "run_002",

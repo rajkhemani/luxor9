@@ -1,9 +1,9 @@
-import { client } from "@/lib/api";
+import { serverClient } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
 export default async function MeteringPage() {
-  const events = await client.metering().catch(() => []);
+  const events = await serverClient.metering().catch(() => []);
   return (
     <section>
       <h1>Workflow metering</h1>
